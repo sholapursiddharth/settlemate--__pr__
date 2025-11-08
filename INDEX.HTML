@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleMate NextGen - Learn, Apply & Evolve</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #0D4C92;
+            --teal-green: #00B2A9;
+            --aqua-cyan: #3EC1A1;
+            --indigo-deep: #1B2559;
+            --soft-white: #F9FAFB;
+            --platinum-silver: #E8ECEF;
+            --gold-accent: #FFD45A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--soft-white);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Added page load animation */
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        body {
+            animation: pageLoad 0.6s ease-out;
+        }
+
+        /* Animation keyframes for scroll-triggered effects */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 178, 169, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(0, 178, 169, 0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 212, 90, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 212, 90, 0.8);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-left {
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        .animate-right {
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .animate-scale {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--royal-blue), var(--indigo-deep));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--gold-accent);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold-accent);
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+            animation: fadeInUp 0.3s ease-out;
+        }
+        
+        .dropdown-content a {
+            color: var(--royal-blue);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid var(--platinum-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: var(--platinum-silver);
+            color: var(--teal-green);
+            transform: translateX(5px);
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .get-started-btn {
+            background-color: var(--teal-green);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .get-started-btn:hover {
+            background-color: var(--aqua-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 178, 169, 0.3);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu-btn:active {
+            transform: rotate(90deg);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--royal-blue), var(--teal-green));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            animation: slideInUp 0.8s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: slideInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            animation: slideInUp 1.2s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--teal-green);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--aqua-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 178, 169, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--royal-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--royal-blue);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .card:nth-child(1) { animation-delay: 0s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover .card-header {
+            background: linear-gradient(135deg, var(--teal-green), var(--aqua-cyan));
+        }
+        
+        .card-header {
+            background-color: var(--royal-blue);
+            color: white;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--royal-blue);
+        }
+        
+        /* Features */
+        .features {
+            background-color: var(--platinum-silver);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0s; }
+        .feature-item:nth-child(2) { animation-delay: 0.1s; }
+        .feature-item:nth-child(3) { animation-delay: 0.2s; }
+        .feature-item:nth-child(4) { animation-delay: 0.3s; }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(13, 76, 146, 0.15);
+        }
+
+        .feature-item:hover .feature-icon {
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--teal-green);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--indigo-deep);
+            color: white;
+            padding: 3rem 0 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-accent);
+            transition: all 0.3s ease;
+        }
+
+        .footer-column:hover h3 {
+            animation: glow 1.5s ease-in-out;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-accent);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Page-specific styles */
+        .page-hero {
+            background: linear-gradient(135deg, var(--royal-blue), var(--teal-green));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .internship-path {
+            background-color: var(--platinum-silver);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .internship-path:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .path-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .path-step:nth-child(1) { animation-delay: 0s; }
+        .path-step:nth-child(2) { animation-delay: 0.1s; }
+        .path-step:nth-child(3) { animation-delay: 0.2s; }
+        
+        .step-number {
+            background-color: var(--teal-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .path-step:hover .step-number {
+            transform: scale(1.2) rotate(360deg);
+            background-color: var(--aqua-cyan);
+            animation-duration: 0.5s;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, var(--teal-green), var(--aqua-cyan));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.4s; }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 4px solid var(--teal-green);
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--aqua-cyan);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--gold-accent);
+            border: 4px solid var(--teal-green);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::after {
+            background-color: var(--aqua-cyan);
+            border-color: var(--aqua-cyan);
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(0, 178, 169, 0.5);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        thead {
+            background-color: var(--royal-blue);
+            color: white;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(13, 76, 146, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--teal-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        /* Progress Bars */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--teal-green), var(--aqua-cyan));
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--indigo-deep);
+                flex-direction: column;
+                padding: 1rem 0;
+                animation: slideInDown 0.3s ease-out;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                background-color: rgba(255, 255, 255, 0.1);
+                box-shadow: none;
+            }
+            
+            .dropdown-content a {
+                color: white;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .dropdown:hover .dropdown-content {
+                display: none;
+            }
+            
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                text-align: center;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .logo-main {
+                font-size: 1.2rem;
+            }
+
+            .logo-sub {
+                font-size: 0.7rem;
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <div class="logo-main">SettleMate</div>
+                    <div class="logo-sub">NextGen - Pathway to Prosperity</div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#placement">Placement</a></li>
+                <li><a href="#internships">Internships</a></li>
+                <li><a href="#refer">Refer & Learn</a></li>
+                <li class="dropdown">
+                    <a href="#more">More <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#entrepreneurship">Entrepreneurship</a>
+                        <a href="#investors">Investors</a>
+                        <a href="#certificates">Certificates</a>
+                        <a href="#scholarships">Scholarships</a>
+                        <a href="#influencers">Influencers</a>
+                        <a href="#support">Support & Donation</a>
+                    </div>
+                </li>
+                <li><a href="#get-started" class="get-started-btn">Get Started</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Page Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Learn. Build. Get Hired — The NextGen Way.</h1>
+            <p>AI-powered, multi-language skill courses that prepare you for the most valuable NextGen careers — with real internships, mock interviews, and guaranteed job placements.</p>
+            <div class="hero-btns">
+                <a href="#get-started" class="btn btn-primary">Get Started</a>
+                <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SettleMate Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Why SettleMate NextGen?</h2>
+                <p>We make NextGen learning accessible, profitable, and globally relevant.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Learning</h3>
+                    <p>Smart, cinematic courses built using advanced AI — personalized, adaptive, and engaging.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multi-Language Access</h3>
+                    <p>Learn in any language you're comfortable with. No English barrier — only pure skill focus.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Affordable Learning</h3>
+                    <p>Pay a minimal per-course fee and unlock premium-quality lessons.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Career-Linked Education</h3>
+                    <p>Every course you complete adds directly to your verified AI Resume.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Complete Journey Section -->
+    <section class="features" id="journey">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Complete Journey</h2>
+                <p>From learning to earning - your path to success</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1. Enroll in NextGen Skill Courses</h3>
+                        <p>Learn top-demand, high-income skills like AI Tools, Business Automation, Digital Marketing, and Entrepreneurship.</p>
+                        <p>Each course is AI-narrated with a cinematic, Netflix-style experience.</p>
+                        <p>Complete the course → earn a verified certificate.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2. Internships</h3>
+                        <p><strong>Complete 1 course</strong> → Eligible for Non-Paid Internship (6 months).</p>
+                        <p><strong>Complete 4 courses</strong> → Eligible for Paid Internship (6 months).</p>
+                        <p><strong>Hybrid Auto-Upgrade System:</strong> Learners who start a Non-Paid Internship can auto-upgrade to Paid Internship mid-way.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>3. AI Mock Interview</h3>
+                        <p>Practice real-time interviews with AI based on your resume and chosen role.</p>
+                        <p>Get feedback, improve confidence, and prepare for the real thing.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>4. Guaranteed Placement</h3>
+                        <p>Once placed, SettleMate NextGen earns 20% of your annual salary, auto-deducted monthly over 12 months — only after success.</p>
+                        <p>No upfront job fee. No fake promises. Only fair success sharing.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>5. AI-Driven Growth</h3>
+                        <p>Your entire journey — courses, certificates, internships — auto-syncs into your NextGen Profile.</p>
+                        <p>AI keeps your resume updated and ready for new opportunities anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internships Section -->
+    <section id="internships">
+        <div class="container">
+            <div class="section-title">
+                <h2>Internships — Learn, Apply & Evolve</h2>
+                <p>Choose your path — gain experience, earn stipends, or fast-track your placement.</p>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Path 1 — Standard Internship</h3>
+                        <p>Non-Paid, 6 Months</p>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Eligibility:</strong> Complete at least 1 certified course</p>
+                        <p><strong>Duration:</strong> 6 Months</p>
+                        <p><strong>Type:</strong> Non-Paid</p>
+                        <h4>Perks:</h4>
+                        <ul>
+                            <li>Work on guided SettleMate projects</li>
+                            <li>Team collaboration + AI performance feedback</li>
+                            <li>Official Internship Certificate</li>
+                            <li>Eligible for Mock Interview & Placement Queue</li>
+                        </ul>
+                        <p><em>Best for beginners starting their first professional experience.</em></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Path 2 — Fast-Track Internship</h3>
+                        <p>Paid, 6 Months</p>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Eligibility:</strong> Complete minimum 4 certified courses</p>
+                        <p><strong>Duration:</strong> 6 Months</p>
+                        <p><strong>Type:</strong> Paid</p>
+                        <h4>Perks:</h4>
+                        <ul>
+                            <li>Real projects from verified partner companies</li>
+                            <li>Personal mentor & project reviews</li>
+                            <li>Premium "Paid Intern" Certificate</li>
+                            <li>Priority access to Placement Queue</li>
+                        </ul>
+                        <p><em>Ideal for skilled learners aiming for faster, higher placement.</em></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Path 3 — Hybrid Internship</h3>
+                        <p>Auto-Upgrade System</p>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>How it works:</strong></p>
+                        <ul>
+                            <li>Begin with Non-Paid Internship (after 1 course).</li>
+                            <li>Complete 4 total courses anytime during the internship.</li>
+                            <li>Auto-upgrade to Paid Internship for remaining months.</li>
+                            <li>Combined "Hybrid Internship Certificate" issued.</li>
+                        </ul>
+                        <p><em>Perfect for learners who start early and upskill fast.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI-Powered Courses</h2>
+                <p>Launch your career in just 4 hours with an AI-powered learning experience that feels like a Netflix series.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>The Career Launch Blueprint</h3>
+                </div>
+                <div class="card-body">
+                    <p>A cinematic, AI-narrated learning experience that helps you master practical skills for the Next Generation of careers.</p>
+                    
+                    <h4>What You'll Learn:</h4>
+                    <ul>
+                        <li>Develop the right career mindset & confidence</li>
+                        <li>Learn modern AI & productivity tools</li>
+                        <li>Build your LinkedIn + resume that attracts recruiters</li>
+                        <li>Master communication & interview confidence</li>
+                        <li>Explore freelancing & internship opportunities</li>
+                        <li>Design your own 5-year career growth roadmap</li>
+                    </ul>
+                    
+                    <p><strong>Total Duration:</strong> Approx. 4 Hours</p>
+                    <p><strong>Certificate:</strong> Included</p>
+                    <p><strong>Internship Eligibility:</strong> Auto-unlocked post completion</p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4>Pricing & Offer</h4>
+                        <p style="text-decoration: line-through; color: #666;">₹ 9,699</p>
+                        <p style="font-size: 1.5rem; font-weight: bold; color: var(--teal-green);">₹ 2,799</p>
+                        <p style="color: var(--teal-green); font-weight: bold;">Launch Offer – 71% OFF</p>
+                        <p><em>Limited-time offer for the first 1,000 learners</em></p>
+                    </div>
+                    
+                    <a href="#enroll" class="btn btn-primary">Enroll Now</a>
+                    <a href="#preview" class="btn btn-secondary">Watch Free Preview</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placement Section -->
+    <section id="placement">
+        <div class="container">
+            <div class="section-title">
+                <h2>Placement — Get Hired the Smart Way</h2>
+                <p>Real Skills. Real Internships. Real Placements.</p>
+            </div>
+            
+            <div class="internship-path">
+                <h3>How NextGen Placement Works</h3>
+                <p>A simple 3-step system that starts only after you succeed</p>
+                
+                <div class="path-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4>Become Eligible</h4>
+                        <p>Complete your internship (non-paid or paid) and pass the AI Mock Interview.</p>
+                        <ul>
+                            <li>Verified Internship Completion Certificate</li>
+                            <li>AI Interview Score ≥ 70% = Placement Eligible</li>
+                            <li>Auto-moved to Placement Queue</li>
+                        </ul>
+                        <p><strong>Status:</strong> Placement Eligible</p>
+                    </div>
+                </div>
+                
+                <div class="path-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4>AI-Enhanced Placement Process</h4>
+                        <p>Smart matching that connects you with the right companies.</p>
+                        <ul>
+                            <li>AI analyzes your resume + skills + interview data</li>
+                            <li>Matches you with verified HR partners</li>
+                            <li>Recruiters view your NextGen Profile (LinkedIn-style dashboard)</li>
+                            <li>You see your Placement Queue Number + Status in real time</li>
+                        </ul>
+                        <p><strong>Status:</strong> Shortlisted / Interview Scheduled</p>
+                    </div>
+                </div>
+                
+                <div class="path-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4>Success Fee Model — Fair & Transparent</h4>
+                        <p>Pay only after you're hired.</p>
+                        <ul>
+                            <li>0 ₹ Upfront Cost — No application or registration fee</li>
+                            <li>Once hired, SettleMate NextGen earns 20% of your annual salary, auto-deducted monthly over 12 months.</li>
+                            <li>Fully automated through secure salary-link system.</li>
+                        </ul>
+                        <p><strong>Status:</strong> Employed – Success Fee Active</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refer & Learn Section -->
+    <section id="refer" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Refer & Learn</h2>
+                <p>Empower others. Unlock modules. Grow together.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h3>How Refer & Learn Works</h3>
+                    
+                    <div class="path-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Invite Friends to Learn</h4>
+                            <p>Share your unique SettleMate NextGen referral link on WhatsApp, Telegram, or social media.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>They Enroll → You Earn Learning Credits</h4>
+                            <p>When your referral purchases any course, that referral becomes successful.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Instant Reward → 1 Module Unlocked</h4>
+                            <p>Each successful referral unlocks one full course module — instantly available in your dashboard.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Freedom to Choose</h4>
+                            <p>Use unlocked modules across different courses, or complete one course step by step as your referrals grow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4>Track Your Progress</h4>
+                            <p>Your personal Refer & Learn Dashboard displays total referrals, modules unlocked, and courses completed.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4>Referral Milestone Certificates</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Referrals</th>
+                                    <th>Recognition</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bronze</td>
+                                    <td>1</td>
+                                    <td>Community Supporter + 1 Module</td>
+                                </tr>
+                                <tr>
+                                    <td>Silver</td>
+                                    <td>4</td>
+                                    <td>Learning Promoter + 4 Modules</td>
+                                </tr>
+                                <tr>
+                                    <td>Gold</td>
+                                    <td>6</td>
+                                    <td>Skill Champion + 1 Full Course (6 Modules)</td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum</td>
+                                    <td>24+</td>
+                                    <td>NextGen Ambassador + 4 Full Courses</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#generate-link" class="btn btn-primary">Get My Referral Link</a>
+                        <a href="#refer-dashboard" class="btn btn-secondary">View My Milestones</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarships Section -->
+    <section id="scholarships">
+        <div class="container">
+            <div class="section-title">
+                <h2>Scholarships</h2>
+                <p>Talent deserves opportunity, not obstacles.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Empowering Passionate Learners</h3>
+                </div>
+                <div class="card-body">
+                    <p>SettleMate Scholarships empower passionate learners from every background to access high-quality, AI-powered professional courses — entirely free of cost. Because your future shouldn't depend on your financial condition.</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-number">40%</div>
+                            <div class="stat-label">Scholarship Fund Allocation</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">₹2,799</div>
+                            <div class="stat-label">Average Course Value</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Scholarships Awarded</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Scholarship Categories</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Coverage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SkillStarter Scholarship</td>
+                                <td>For beginners starting their professional journey</td>
+                                <td>1 Free Course</td>
+                            </tr>
+                            <tr>
+                                <td>NextGen Women in Tech</td>
+                                <td>For women learners passionate about tech & innovation</td>
+                                <td>1 Course + Mentorship</td>
+                            </tr>
+                            <tr>
+                                <td>Rising Innovator Award</td>
+                                <td>For learners submitting startup ideas</td>
+                                <td>1 Course + Entrepreneurship Path</td>
+                            </tr>
+                            <tr>
+                                <td>Career Comeback Grant</td>
+                                <td>For career gap returnees</td>
+                                <td>1 Course + Internship Fast-Track</td>
+                            </tr>
+                            <tr>
+                                <td>Regional Language Access Fund</td>
+                                <td>For those preferring native-language courses</td>
+                                <td>1 Course (Regional)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Eligibility Criteria</h3>
+                        <ul>
+                            <li><strong>Age:</strong> 18–35 years</li>
+                            <li><strong>Education:</strong> Min. Class 12 / Diploma / UG Student</li>
+                            <li><strong>Family Income:</strong> Below ₹3,00,000 annually</li>
+                            <li><strong>Documents:</strong> ID Proof + Income Proof + Motivation Statement</li>
+                            <li><strong>Priority:</strong> Rural, Tier-2/3 cities, First-gen learners</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#apply-scholarship" class="btn btn-primary">Apply for Scholarship</a>
+                        <a href="#scholarship-hall-of-fame" class="btn btn-secondary">View Past Recipients</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support & Donation Section -->
+    <section id="support" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Support & Donation</h2>
+                <p>Empower Learning. Fuel Futures. Shape the Next Generation of India's Talent.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>How Your Contribution Works</h3>
+                </div>
+                <div class="card-body">
+                    <p>Every rupee you contribute is strategically divided to create both social impact and sustainable platform growth.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Allocation</th>
+                                <th>Percentage</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Scholarship Fund</td>
+                                <td>40%</td>
+                                <td>Sponsors underprivileged learners with free access to premium courses</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing & Awareness</td>
+                                <td>30%</td>
+                                <td>Expands reach to rural and semi-urban learners</td>
+                            </tr>
+                            <tr>
+                                <td>Platform Development</td>
+                                <td>30%</td>
+                                <td>Powers AI dubbing, multilingual course delivery, and placement automation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
+                        <h4>Transparency & Trust</h4>
+                        <ul>
+                            <li>Quarterly public reports of total donations, scholarships, and impact data</li>
+                            <li>Each donor receives a Digital Appreciation Certificate with a unique tracking ID</li>
+                            <li>100% transactions routed securely through official SettleMate NextGen Pvt. Ltd. accounts</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Ways to Contribute</h3>
+                    <div class="card-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>One-Time Contribution</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Support with any amount — e.g., ₹25,000 sponsors 10 learners for full scholarship access.</p>
+                                <a href="#donate-once" class="btn btn-primary">Donate Now</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Monthly Auto-Contribution</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Numerology-aligned recurring support — your small monthly impact funds one learner's scholarship seat for the year.</p>
+                                <p><strong>₹969/month</strong></p>
+                                <a href="#donate-monthly" class="btn btn-primary">Subscribe Monthly</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investors Section -->
+    <section id="investors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investors</h2>
+                <p>Invest in the Future of Learning. Empower the Next Generation.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Why Invest in SettleMate NextGen?</h3>
+                </div>
+                <div class="card-body">
+                    <p>SettleMate NextGen is revolutionizing how India learns, earns, and grows. Be part of an AI-powered education ecosystem that connects learning directly to income and employment.</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-number">$6.2B</div>
+                            <div class="stat-label">EdTech Market Size (2025)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">17%</div>
+                            <div class="stat-label">CAGR</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">18-32%</div>
+                            <div class="stat-label">Projected ROI</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Investment Models</h3>
+                    <div class="card-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Angel Investor Program</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Entry ticket: $5L – $50L</li>
+                                    <li>Early equity in SettleMate NextGen Pvt Ltd</li>
+                                    <li>Quarterly growth reports + early feature testing access</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Venture Capital Alliances</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Strategic participation in Series A / B rounds</li>
+                                    <li>Access to user data metrics & course performance analytics</li>
+                                    <li>Options for revenue share or convertible equity</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Corporate & Partnership Investors</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Enterprise collaboration for co-branded learning programs</li>
+                                    <li>Dedicated startup incubation collaborations</li>
+                                    <li>Direct participation in hiring, internship, or certification programs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Growth Projection</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Users</th>
+                                    <th>Internships</th>
+                                    <th>Placements</th>
+                                    <th>Revenue (Est.)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>FY2025-26</td>
+                                    <td>25,000</td>
+                                    <td>5,000</td>
+                                    <td>800</td>
+                                    <td>₹ 1.4 Cr</td>
+                                </tr>
+                                <tr>
+                                    <td>FY2026-27</td>
+                                    <td>85,000</td>
+                                    <td>15,000</td>
+                                    <td>2,400</td>
+                                    <td>₹ 4.8 Cr</td>
+                                </tr>
+                                <tr>
+                                    <td>FY2027-28</td>
+                                    <td>2,00,000</td>
+                                    <td>40,000</td>
+                                    <td>8,000</td>
+                                    <td>₹ 12+ Cr</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#investor-apply" class="btn btn-primary">Apply to Invest</a>
+                        <a href="#investor-pitch" class="btn btn-secondary">Download Pitch Deck</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Certificates</h2>
+                <p>Every Achievement Counts. Every Certificate Speaks for You.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Verified Digital Records of Your Achievements</h3>
+                </div>
+                <div class="card-body">
+                    <p>SettleMate Certificates are not just documents — they are verifiable digital records of your real achievements, skills, and contributions.</p>
+                    
+                    <div class="card-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Course Completion</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Proof of learning. Issued after 100% completion of any paid course.</p>
+                                <ul>
+                                    <li>Course title, duration, completion date</li>
+                                    <li>Signature of Academic Director</li>
+                                    <li>Unlocks: Eligibility for internships</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Internship Completion</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Issued after 6-month internships (Non-Paid / Paid / Hybrid).</p>
+                                <ul>
+                                    <li>Internship type, domain, duration</li>
+                                    <li>Mentor evaluation</li>
+                                    <li>Unlocks: Placement eligibility</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Placement Achievement</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Official record of successful hiring via SettleMate Placement System.</p>
+                                <ul>
+                                    <li>Role, hiring company, verified joining date</li>
+                                    <li>SettleMate seal + optional salary range</li>
+                                    <li>Purpose: Resume proof + recruiter validation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Recognition Levels</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Requirement</th>
+                                    <th>Badge Color</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bronze</td>
+                                    <td>1 Course or Internship</td>
+                                    <td>🟤</td>
+                                </tr>
+                                <tr>
+                                    <td>Silver</td>
+                                    <td>4 Courses or Paid Internship</td>
+                                    <td>⚪</td>
+                                </tr>
+                                <tr>
+                                    <td>Gold</td>
+                                    <td>6 Courses or Placement</td>
+                                    <td>🟡</td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum</td>
+                                    <td>Entrepreneurship / Ambassador Level</td>
+                                    <td>🔵</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#verify" class="btn btn-primary">Verify a Certificate</a>
+                        <a href="#my-certificates" class="btn btn-secondary">View My Certificates</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrepreneurship Section -->
+    <section id="entrepreneurship">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entrepreneurship</h2>
+                <p>From Learner to Founder — Build Your Own Future.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Your Entrepreneurship Journey</h3>
+                </div>
+                <div class="card-body">
+                    <p>SettleMate NextGen isn't just about jobs — it's about creating job creators. Learn, launch, and lead your own business with AI-powered tools, mentorship, and certification support.</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>1. Learn</h3>
+                                <p>Complete at least 2 premium skill-based courses to understand market trends, problem-solving, and AI tools.</p>
+                                <p><strong>Outcome:</strong> Certified Learner</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>2. Ideas</h3>
+                                <p>Identify a real-world problem + draft your business concept with our guided templates.</p>
+                                <p><strong>Outcome:</strong> Idea Submission Certificate</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>3. Build</h3>
+                                <p>Join the Entrepreneurship Incubation Program — get mentorship, design support, and early testing access.</p>
+                                <p><strong>Outcome:</strong> Prototype / MVP Ready</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>4. Validate</h3>
+                                <p>Pitch your idea to internal mentors or early investors; receive business-level certificate.</p>
+                                <p><strong>Outcome:</strong> Investor-Ready Status</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>5. Launch & Scale</h3>
+                                <p>Selected founders get access to NextGen Business Network, internships-to-hiring support, and community recognition.</p>
+                                <p><strong>Outcome:</strong> Certified Entrepreneur</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Entrepreneurship Certification Levels</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Title</th>
+                                    <th>Requirement</th>
+                                    <th>Recognition</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Level 1</td>
+                                    <td>Startup Explorer</td>
+                                    <td>2 Courses Completed + Idea Submitted</td>
+                                    <td>Digital Certificate</td>
+                                </tr>
+                                <tr>
+                                    <td>Level 2</td>
+                                    <td>Startup Builder</td>
+                                    <td>MVP / Prototype Ready</td>
+                                    <td>Verified Badge + Mentorship</td>
+                                </tr>
+                                <tr>
+                                    <td>Level 3</td>
+                                    <td>Entrepreneur Leader</td>
+                                    <td>Startup Launched or Funded</td>
+                                    <td>Public Recognition + Entrepreneur Certificate</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#entrepreneur-register" class="btn btn-primary">Start My Entrepreneur Journey</a>
+                        <a href="#mentorship" class="btn btn-secondary">Meet Mentors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Influencers Section -->
+    <section id="influencers" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Influencers</h2>
+                <p>Share Knowledge. Grow Communities. Earn with Purpose.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Join India's First AI-Powered EdTech Creator Network</h3>
+                </div>
+                <div class="card-body">
+                    <p>You don't just promote — you empower. Each learner you bring enters a real career journey: Learning → Certification → Internship → Placement.</p>
+                    
+                    <div class="path-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Share Your Unique Referral Link</h4>
+                            <p>Each signup tagged under your ID</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>Learner Buys a Course</h4>
+                            <p>Instant 20% – 35% commission</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Learner Completes Course</h4>
+                            <p>Earn Impact Bonus (₹100–₹200 per completion)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Reach Milestones</h4>
+                            <p>Higher tiers + Certificates</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h4>Withdraw Earnings</h4>
+                            <p>Weekly or Monthly payout</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Influencer Levels & Growth Path</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Referrals</th>
+                                    <th>Commission</th>
+                                    <th>Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bronze</td>
+                                    <td>10</td>
+                                    <td>20%</td>
+                                    <td>Growth Promoter</td>
+                                </tr>
+                                <tr>
+                                    <td>Silver</td>
+                                    <td>25</td>
+                                    <td>25%</td>
+                                    <td>Learning Influencer</td>
+                                </tr>
+                                <tr>
+                                    <td>Gold</td>
+                                    <td>50</td>
+                                    <td>30%</td>
+                                    <td>Skill Influencer</td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum</td>
+                                    <td>100+</td>
+                                    <td>35%</td>
+                                    <td>Knowledge Ambassador</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Earnings & Payout Details</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Min Payout</th>
+                                    <th>Frequency</th>
+                                    <th>Channel</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Direct Commission</td>
+                                    <td>₹500</td>
+                                    <td>Weekly (Fridays)</td>
+                                    <td>NEFT / UPI</td>
+                                </tr>
+                                <tr>
+                                    <td>Wallet Credit</td>
+                                    <td>₹300</td>
+                                    <td>Instant</td>
+                                    <td>In-app wallet</td>
+                                </tr>
+                                <tr>
+                                    <td>Impact Bonus</td>
+                                    <td>₹1000+</td>
+                                    <td>Monthly</td>
+                                    <td>Verified audit</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="#influencer-signup" class="btn btn-primary">Join as an Influencer</a>
+                        <a href="#influencer-dashboard" class="btn btn-secondary">Access Earnings Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SETTLEMATE VISION</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#mission">Mission</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>DISCOVER OPPORTUNITIES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#internships">Internships</a></li>
+                        <li><a href="#placement">Placement</a></li>
+                        <li><a href="#entrepreneurship">Entrepreneurship</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>GET THE APP</h3>
+                    <ul class="footer-links">
+                        <li><a href="#android">Android</a></li>
+                        <li><a href="#ios">iOS</a></li>
+                        <li><a href="#web">Web App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>CONNECT & GROW</h3>
+                    <ul class="footer-links">
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>AI-POWERED FAQ & PRIVACY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SettleMate NextGen Private Limited · Verified Skills. Real Proof. Global Value.</p>
+                <p>Empowering the Next Generation of Skilled Professionals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Dropdown menu for mobile
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', function(e) {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    this.classList.toggle('active');
+                }
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-container') && window.innerWidth <= 992) {
+                document.getElementById('navLinks').classList.remove('active');
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking
+                    if (window.innerWidth <= 992) {
+                        document.getElementById('navLinks').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate cards
+                    if (entry.target.classList.contains('card')) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    }
+                    // Animate feature items
+                    if (entry.target.classList.contains('feature-item')) {
+                        entry.target.style.animation = 'scaleIn 0.6s ease-out forwards';
+                    }
+                    // Animate timeline items
+                    if (entry.target.classList.contains('timeline-item')) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    }
+                    // Animate path steps
+                    if (entry.target.classList.contains('path-step')) {
+                        entry.target.style.animation = 'slideInLeft 0.6s ease-out forwards';
+                    }
+                    // Animate stat items
+                    if (entry.target.classList.contains('stat-item')) {
+                        entry.target.style.animation = 'scaleIn 0.6s ease-out forwards';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.card, .feature-item, .timeline-item, .path-step, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for numbers (if you add stats)
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Add page load animation complete
+        window.addEventListener('load', function() {
+            console.log('Page loaded with animations');
+        });
+    </script>
+</body>
+</html>
